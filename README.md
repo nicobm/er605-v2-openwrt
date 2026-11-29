@@ -224,7 +224,7 @@ Listen Port     5053
 
 3. **Save & Apply**. The router's DNS now leaves encrypted to AdGuard.
 
-> **Don't trust the Provider dropdown alone.** In this LuCI version, switching **Provider** to `AdGuard` only rewrites the resolver URL — **Bootstrap DNS** keeps the old Cloudflare/Google IPs. Type the AdGuard IPs above by hand.
+> **Add autofills; Edit does not.** Clicking **Add** and picking `AdGuard` makes LuCI fill the AdGuard IPs automatically — the values above are there so you can verify them. But if you *edit* an existing Cloudflare/Google instance and just switch the **Provider** dropdown, only the resolver URL changes and **Bootstrap DNS** keeps the old IPs; replace them by hand.
 
 The four bootstrap IPs are AdGuard's **non-filtering** pair on purpose: `https-dns-proxy` only uses them for the plaintext lookup of `dns.adguard-dns.com`. Your clients' queries never go there — they go through DoH to the endpoint selected by the variant:
 
