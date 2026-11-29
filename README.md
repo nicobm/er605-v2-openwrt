@@ -207,7 +207,26 @@ The LAN stops handing out IPv6 addresses and the router runs IPv4-only.
 
 ### 7. DNS over HTTPS
 
-In **System → Software**, install `luci-app-https-dns-proxy`. Installing it is enough: the router's DNS now leaves encrypted to Cloudflare.
+In **System → Software**, install `luci-app-https-dns-proxy`. It ships with two instances, **Cloudflare** and **Google**; we delete both and use **AdGuard DNS** instead.
+
+**Replace the default instances with AdGuard DNS:**
+
+1. **Services → HTTPS DNS Proxy** → in **Instances**, click **Delete** on the `Cloudflare (Standard)` row, then on the `Google (Standard)` row.
+2. Click **Add** and set:
+
+```text
+Provider        AdGuard
+Variant         Default (Blocks ads and trackers)
+Bootstrap DNS   94.140.14.140, 94.140.14.141, 2a10:50c0::1:ff, 2a10:50c0::2:ff
+Listen Address  127.0.0.1
+Listen Port     5053
+```
+
+3. **Save & Apply**. The router's DNS now leaves encrypted to AdGuard.
+
+> **Don't trust the Provider dropdown alone.** In this LuCI version, switching **Provider** to `AdGuard` only rewrites the resolver URL — **Bootstrap DNS** keeps the old Cloudflare/Google IPs. Type the AdGuard IPs above by hand. They only resolve `dns.adguard-dns.com`; the filtering itself is applied by the DoH endpoint (the **Variant**).
+
+> The **Default** variant already blocks ads and trackers in AdGuard's cloud with zero RAM cost. If you keep `adblock-fast` with Hagezi Pro (section 8), pick **Unfiltered** so all filtering lives in one place — or skip section 8 and let AdGuard do the filtering. **Family** adds parental filtering.
 
 **Then make it exclusive.** By default the WAN still injects the ISP's plaintext DNS, so some queries leak unencrypted. Go to **Network → Interfaces → WAN → Edit → Advanced Settings** and untick **Use DNS servers advertised by peer**. The router now only forwards to the encrypted proxy.
 
