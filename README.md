@@ -224,7 +224,15 @@ Listen Port     5053
 
 3. **Save & Apply**. The router's DNS now leaves encrypted to AdGuard.
 
-> **Don't trust the Provider dropdown alone.** In this LuCI version, switching **Provider** to `AdGuard` only rewrites the resolver URL — **Bootstrap DNS** keeps the old Cloudflare/Google IPs. Type the AdGuard IPs above by hand. They only resolve `dns.adguard-dns.com`; the filtering itself is applied by the DoH endpoint (the **Variant**).
+> **Don't trust the Provider dropdown alone.** In this LuCI version, switching **Provider** to `AdGuard` only rewrites the resolver URL — **Bootstrap DNS** keeps the old Cloudflare/Google IPs. Type the AdGuard IPs above by hand.
+
+The four bootstrap IPs are AdGuard's **non-filtering** pair on purpose: `https-dns-proxy` only uses them for the plaintext lookup of `dns.adguard-dns.com`. Your clients' queries never go there — they go through DoH to the endpoint selected by the variant:
+
+| Variant | DoH endpoint | Filters |
+|---|---|---|
+| Default | `https://dns.adguard-dns.com/dns-query` | Ads + trackers |
+| Unfiltered | `https://unfiltered.adguard-dns.com/dns-query` | Nothing |
+| Family | `https://family.adguard-dns.com/dns-query` | Ads + trackers + adult content + Safe Search |
 
 > The **Default** variant already blocks ads and trackers in AdGuard's cloud with zero RAM cost. If you keep `adblock-fast` with Hagezi Pro (section 8), pick **Unfiltered** so all filtering lives in one place — or skip section 8 and let AdGuard do the filtering. **Family** adds parental filtering.
 

@@ -2236,7 +2236,36 @@ Listen Port     5053</code></pre>
           <span class="callout__icon" aria-hidden="true">!</span>
           <p class="callout__title" data-en="The Provider dropdown does not update the IPs" data-es="El selector Provider no actualiza las IPs">The Provider dropdown does not update the IPs</p>
         </div>
-        <p class="callout__body" data-en="Switching &lt;strong&gt;Provider&lt;/strong&gt; to &lt;code&gt;AdGuard&lt;/code&gt; only rewrites the resolver URL — &lt;strong&gt;Bootstrap DNS&lt;/strong&gt; keeps the old Cloudflare/Google IPs. Type the AdGuard IPs above by hand. They only resolve &lt;code&gt;dns.adguard-dns.com&lt;/code&gt;; the filtering itself is applied by the DoH endpoint (the &lt;strong&gt;Variant&lt;/strong&gt;)." data-es="Cambiar &lt;strong&gt;Provider&lt;/strong&gt; a &lt;code&gt;AdGuard&lt;/code&gt; solo reescribe la URL del resolver — &lt;strong&gt;Bootstrap DNS&lt;/strong&gt; se queda con las IPs viejas de Cloudflare/Google. Escribí a mano las IPs de AdGuard de arriba. Solo resuelven &lt;code&gt;dns.adguard-dns.com&lt;/code&gt;; el filtrado en sí lo aplica el endpoint DoH (la &lt;strong&gt;Variant&lt;/strong&gt;).">Switching <strong>Provider</strong> to <code>AdGuard</code> only rewrites the resolver URL — <strong>Bootstrap DNS</strong> keeps the old Cloudflare/Google IPs. Type the AdGuard IPs above by hand. They only resolve <code>dns.adguard-dns.com</code>; the filtering itself is applied by the DoH endpoint (the <strong>Variant</strong>).</p>
+        <p class="callout__body" data-en="Switching &lt;strong&gt;Provider&lt;/strong&gt; to &lt;code&gt;AdGuard&lt;/code&gt; only rewrites the resolver URL — &lt;strong&gt;Bootstrap DNS&lt;/strong&gt; keeps the old Cloudflare/Google IPs. Type the AdGuard IPs above by hand." data-es="Cambiar &lt;strong&gt;Provider&lt;/strong&gt; a &lt;code&gt;AdGuard&lt;/code&gt; solo reescribe la URL del resolver — &lt;strong&gt;Bootstrap DNS&lt;/strong&gt; se queda con las IPs viejas de Cloudflare/Google. Escribí a mano las IPs de AdGuard de arriba.">Switching <strong>Provider</strong> to <code>AdGuard</code> only rewrites the resolver URL — <strong>Bootstrap DNS</strong> keeps the old Cloudflare/Google IPs. Type the AdGuard IPs above by hand.</p>
+      </div>
+      <p data-en="The four bootstrap IPs are AdGuard's &lt;strong&gt;non-filtering&lt;/strong&gt; pair on purpose: &lt;code&gt;https-dns-proxy&lt;/code&gt; only uses them for the plaintext lookup of &lt;code&gt;dns.adguard-dns.com&lt;/code&gt;. Your clients' queries never go there — they go through DoH to the endpoint selected by the variant:" data-es="Las cuatro IPs de bootstrap son el par &lt;strong&gt;sin filtrado&lt;/strong&gt; de AdGuard a propósito: &lt;code&gt;https-dns-proxy&lt;/code&gt; solo las usa para resolver en texto plano &lt;code&gt;dns.adguard-dns.com&lt;/code&gt;. Las consultas de tus clientes nunca pasan por ahí — salen por DoH al endpoint que elige la variante:">The four bootstrap IPs are AdGuard's <strong>non-filtering</strong> pair on purpose: <code>https-dns-proxy</code> only uses them for the plaintext lookup of <code>dns.adguard-dns.com</code>. Your clients' queries never go there — they go through DoH to the endpoint selected by the variant:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-en="Variant" data-es="Variante">Variant</th>
+              <th>DoH endpoint</th>
+              <th data-en="Filters" data-es="Filtra">Filters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-en="Default" data-es="Default">Default</td>
+              <td><code>https://dns.adguard-dns.com/dns-query</code></td>
+              <td data-en="Ads + trackers" data-es="Ads + trackers">Ads + trackers</td>
+            </tr>
+            <tr>
+              <td data-en="Unfiltered" data-es="Unfiltered">Unfiltered</td>
+              <td><code>https://unfiltered.adguard-dns.com/dns-query</code></td>
+              <td data-en="Nothing" data-es="Nada">Nothing</td>
+            </tr>
+            <tr>
+              <td data-en="Family" data-es="Family">Family</td>
+              <td><code>https://family.adguard-dns.com/dns-query</code></td>
+              <td data-en="Ads + trackers + adult content + Safe Search" data-es="Ads + trackers + contenido adulto + Safe Search">Ads + trackers + adult content + Safe Search</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
       <div class="callout callout--info">
         <p class="callout__body" data-en="The &lt;strong&gt;Default&lt;/strong&gt; variant already blocks ads and trackers in AdGuard's cloud with zero RAM cost. If you keep &lt;code&gt;adblock-fast&lt;/code&gt; with Hagezi Pro (section 8), pick &lt;strong&gt;Unfiltered&lt;/strong&gt; so all filtering lives in one place — or skip section 8 and let AdGuard do the filtering. &lt;strong&gt;Family&lt;/strong&gt; adds parental filtering." data-es="La variante &lt;strong&gt;Default&lt;/strong&gt; ya bloquea ads y trackers en la nube de AdGuard, sin consumir RAM. Si vas a mantener &lt;code&gt;adblock-fast&lt;/code&gt; con Hagezi Pro (sección 8), elegí &lt;strong&gt;Unfiltered&lt;/strong&gt; para que todo el filtrado viva en un solo lugar — o podés omitir la sección 8 y dejar que AdGuard filtre. &lt;strong&gt;Family&lt;/strong&gt; agrega filtrado parental.">The <strong>Default</strong> variant already blocks ads and trackers in AdGuard's cloud with zero RAM cost. If you keep <code>adblock-fast</code> with Hagezi Pro (section 8), pick <strong>Unfiltered</strong> so all filtering lives in one place — or skip section 8 and let AdGuard do the filtering. <strong>Family</strong> adds parental filtering.</p>
