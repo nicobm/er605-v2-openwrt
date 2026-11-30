@@ -211,7 +211,7 @@ In **System → Software**, install `luci-app-https-dns-proxy`. It ships with tw
 
 **Replace the default instances with AdGuard DNS:**
 
-1. **Services → HTTPS DNS Proxy** → in **Instances**, click **Delete** on the `Cloudflare (Standard)` row, then on the `Google (Standard)` row.
+1. **Services → HTTPS DNS Proxy** → in **Instances**, click **Delete** on the `Cloudflare (Standard)` row, then on the `Google (Standard)` row (if present).
 2. Click **Add** and set:
 
 ```text
@@ -235,6 +235,32 @@ The four bootstrap IPs are AdGuard's **non-filtering** pair on purpose: `https-d
 | Family | `https://family.adguard-dns.com/dns-query` | Ads + trackers + adult content + Safe Search |
 
 > The **Default** variant already blocks ads and trackers in AdGuard's cloud with zero RAM cost. If you keep `adblock-fast` with Hagezi Pro (section 8), pick **Unfiltered** so all filtering lives in one place — or skip section 8 and let AdGuard do the filtering. **Family** adds parental filtering.
+
+**Configure the service, not the instance.** Stay on **Services → HTTPS DNS Proxy** and open the **Service Options** tab. **Global Instance Options** only holds per-instance defaults (listen address, user, timeouts, HTTP/3) — the DNS hijacking switch is not there. Set:
+
+```text
+Update DNSMASQ Config on Start/Stop   Update all configs
+Force Router DNS                      Force Router DNS server to all local devices
+Canary Domains iCloud                 Force Router DNS server to all local devices
+Canary Domains Mozilla                Force Router DNS server to all local devices
+```
+
+**Save & Apply**. `Force Router DNS` closes the hardcoded-DNS hole: a LAN client that ignores DHCP and uses `8.8.8.8` is redirected to the router instead of bypassing the filter. It only applies to the `lan` interface by default.
+
+> If you only see HTTP/3, resolver IP family, Run As User and timeouts, you are in **Global Instance Options**. Go back to the **Service Options** tab.
+
+**Remove the stale DNS forward (`127.0.0.1#5054`).** OpenWrt 25.12 split the old **DHCP and DNS** page: DHCP now lives under **Network → DHCP**, and the resolver under **Network → DNS**. Go to **Network → DNS** → the dnsmasq **Default instance** → **Forwards** tab. Under **DNS Forwards**, keep only:
+
+```text
+127.0.0.1#5053
+/mask.icloud.com/
+/mask-h2.icloud.com/
+/use-application-dns.net/
+```
+
+The three `/domain/` entries are the canary domains you just enabled; keep them. If `127.0.0.1#5054` is still listed, delete it — that was Google's port. With the Google instance gone, nothing listens on 5054, so dnsmasq waits for a timeout before falling back to 5053: DNS feels slow and fails intermittently. **Save & Apply**.
+
+> **A dead forward is worse than no forward.** Deleting a DoH instance does not remove its dnsmasq forward. Check **Network → DNS → Forwards** every time you delete one. Verify with `uci show dhcp | grep server`: only `127.0.0.1#5053` and the canary domains should remain.
 
 **Then make it exclusive.** By default the WAN still injects the ISP's plaintext DNS, so some queries leak unencrypted. Go to **Network → Interfaces → WAN → Edit → Advanced Settings** and untick **Use DNS servers advertised by peer**. The router now only forwards to the encrypted proxy.
 
