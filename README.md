@@ -324,7 +324,7 @@ One peer per device:
 - Allowed IPs: `10.8.0.2/32`, then `10.8.0.3/32`, and so on — always `/32`.
 - **Generate configuration → QR.** In the phone app, set **DNS Servers** to `10.8.0.1` (the tunnel IP, **not** `192.168.1.1`).
 
-Restart router completely
+Restart wg0 interface after adding peers
 
 ### 11. NTP with NTS
 
