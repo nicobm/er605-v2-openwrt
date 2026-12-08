@@ -293,11 +293,6 @@ Name wg0 · Protocol WireGuard VPN · Generate a new key pair (only this once)
 Listen Port 53320 · IP address 10.8.0.1/24
 ```
 
-#### Firewall rules
-
-- **Traffic Rule — DNS for the peers:** `Allow-VPN-DNS`, source `vpn`, destination Device (input), protocol TCP+UDP, port `53`.
-- **Traffic Rule — open the WG port:** `Allow-WireGuard`, source `wan`, destination Device (input), protocol UDP, port `53320`.
-
 #### The `vpn` zone
 
 **Firewall → Zones**:
@@ -313,6 +308,11 @@ allow forward to dest      wan
 ```
 
 Peers reach the internet but cannot see the LAN.
+
+#### Firewall rules
+
+- **Traffic Rule — DNS for the peers:** `Allow-VPN-DNS`, source `vpn`, destination Device (input), protocol TCP+UDP, port `53`.
+- **Traffic Rule — open the WG port:** `Allow-WireGuard`, source `wan`, destination Device (input), protocol UDP, port `53320`.
 
 #### Peers
 
