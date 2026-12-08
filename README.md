@@ -311,8 +311,8 @@ Peers reach the internet but cannot see the LAN.
 
 #### Firewall rules
 
-- **Traffic Rule — DNS for the peers:** `Allow-VPN-DNS`, source `vpn`, destination zone Device (input), protocol TCP+UDP, port `53`.
-- **Traffic Rule — open the WG port:** `Allow-WireGuard`, source `wan`, destination Device (input), protocol only UDP, port `53320`.
+- **Traffic Rule — DNS for the peers:** `Allow-VPN-DNS`, source `vpn`, destination zone Device (input), protocol TCP+UDP, destination port `53`.
+- **Traffic Rule — open the WG port:** `Allow-WireGuard`, source `wan`, destination Device (input), protocol only UDP, destination port `53320`.
 
 #### Peers
 
@@ -320,9 +320,9 @@ One peer per device:
 
 - Generate a key pair + preshared key **for the peer only**.
 - Allowed IPs: `10.8.0.2/32`, then `10.8.0.3/32`, and so on — always `/32`.
-- Endpoint host/port: empty.
-- Persistent Keep Alive: `25`.
 - **Generate configuration → QR.** In the phone app, set **DNS Servers** to `10.8.0.1` (the tunnel IP, **not** `192.168.1.1`).
+
+Restart router completely
 
 ### 11. NTP with NTS
 
