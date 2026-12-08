@@ -309,6 +309,8 @@ allow forward to dest      wan
 
 Peers reach the internet but cannot see the LAN.
 
+If you delete the WireGuard interface you must add wg0 again to the covered networks.
+
 #### Firewall rules
 
 - **Traffic Rule — DNS for the peers:** `Allow-VPN-DNS`, source `vpn`, destination zone Device (input), protocol TCP+UDP, destination port `53`.
