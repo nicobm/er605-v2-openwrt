@@ -311,8 +311,8 @@ Peers reach the internet but cannot see the LAN.
 
 #### Firewall rules
 
-- **Traffic Rule — DNS for the peers:** `Allow-VPN-DNS`, source `vpn`, destination Device (input), protocol TCP+UDP, port `53`.
-- **Traffic Rule — open the WG port:** `Allow-WireGuard`, source `wan`, destination Device (input), protocol UDP, port `53320`.
+- **Traffic Rule — DNS for the peers:** `Allow-VPN-DNS`, source `vpn`, destination zone Device (input), protocol TCP+UDP, port `53`.
+- **Traffic Rule — open the WG port:** `Allow-WireGuard`, source `wan`, destination Device (input), protocol only UDP, port `53320`.
 
 #### Peers
 
