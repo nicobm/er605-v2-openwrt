@@ -1203,7 +1203,7 @@ td code { white-space: nowrap; }
       <span class="grad">TP-Link ER605 v2</span>
     </h1>
 
-    <p class="hero__lede" data-en="From stock to a hardened OpenWrt router: step-by-step flashing, plus a minimal config done 100% through the LuCI web GUI — closed firewall, encrypted DNS, AdBlock, WireGuard and NTP with NTS. Without ever touching SSH." data-es="De fábrica a un router OpenWrt endurecido: flasheo paso a paso, y una configuración mínima 100% por GUI (LuCI) — firewall cerrado, DNS cifrado, AdBlock, WireGuard y NTP con NTS. Sin tocar SSH.">From stock to a hardened OpenWrt router: step-by-step flashing, plus a minimal config done 100% through the LuCI web GUI — closed firewall, encrypted DNS, AdBlock, WireGuard and NTP with NTS. Without ever touching SSH.</p>
+    <p class="hero__lede" data-en="From stock firmware to a hardened OpenWrt router: step-by-step flashing, plus a minimal configuration done entirely through the LuCI web GUI — closed firewall, encrypted DNS (DoH), AdBlock, WireGuard and NTP with NTS. SSH is only needed once, for the flash." data-es="Del firmware de fábrica a un router OpenWrt endurecido: flasheo paso a paso, más una configuración mínima hecha enteramente por la GUI de LuCI — firewall cerrado, DNS cifrado (DoH), AdBlock, WireGuard y NTP con NTS. SSH solo hace falta una vez, para el flasheo.">From stock firmware to a hardened OpenWrt router: step-by-step flashing, plus a minimal configuration done entirely through the LuCI web GUI — closed firewall, encrypted DNS (DoH), AdBlock, WireGuard and NTP with NTS. SSH is only needed once, for the flash.</p>
 
     <div class="hero__cta">
       <a class="btn btn--primary" href="#overview">
@@ -1247,14 +1247,16 @@ td code { white-space: nowrap; }
       <div class="toc__group">
         <p class="toc__label" data-en="Part 2 · GUI configuration" data-es="Parte 2 · Configuración por GUI">Part 2 · GUI configuration</p>
         <a href="#cfg-password" data-en="Password" data-es="Contraseña">Password</a>
+        <a href="#cfg-firmware" data-en="Firmware online check" data-es="Chequeo de firmware online">Firmware online check</a>
         <a href="#cfg-wan-drop" data-en="Firewall" data-es="Firewall">Firewall</a>
+        <a href="#cfg-ping" data-en="Disable ping" data-es="Desactivar ping">Disable ping</a>
         <a href="#cfg-offload" data-en="Flow offloading" data-es="Flow offloading">Flow offloading</a>
         <a href="#cfg-ipv6" data-en="Disable IPv6" data-es="Desactivar IPv6">Disable IPv6</a>
         <a href="#cfg-doh" data-en="Encrypted DNS" data-es="DNS cifrado">Encrypted DNS</a>
         <a href="#cfg-adblock" data-en="AdBlock" data-es="AdBlock">AdBlock</a>
-        <a href="#cfg-ntp" data-en="NTP + NTS" data-es="NTP + NTS">NTP + NTS</a>
         <a href="#cfg-ddns" data-en="DDNS" data-es="DDNS">DDNS</a>
         <a href="#cfg-wireguard" data-en="WireGuard" data-es="WireGuard">WireGuard</a>
+        <a href="#cfg-ntp" data-en="NTP + NTS" data-es="NTP + NTS">NTP + NTS</a>
       </div>
 
       <div class="toc__foot">
@@ -1277,14 +1279,16 @@ td code { white-space: nowrap; }
         <a href="#revert" data-en="Back to stock" data-es="Volver al stock">Back to stock</a>
         <span class="toc-mobile__heading" data-en="Part 2 · GUI configuration" data-es="Parte 2 · Configuración por GUI">Part 2 · GUI configuration</span>
         <a href="#cfg-password" data-en="Password" data-es="Contraseña">Password</a>
+        <a href="#cfg-firmware" data-en="Firmware online check" data-es="Chequeo de firmware online">Firmware online check</a>
         <a href="#cfg-wan-drop" data-en="Firewall" data-es="Firewall">Firewall</a>
+        <a href="#cfg-ping" data-en="Disable ping" data-es="Desactivar ping">Disable ping</a>
         <a href="#cfg-offload" data-en="Flow offloading" data-es="Flow offloading">Flow offloading</a>
         <a href="#cfg-ipv6" data-en="Disable IPv6" data-es="Desactivar IPv6">Disable IPv6</a>
         <a href="#cfg-doh" data-en="Encrypted DNS" data-es="DNS cifrado">Encrypted DNS</a>
         <a href="#cfg-adblock" data-en="AdBlock" data-es="AdBlock">AdBlock</a>
-        <a href="#cfg-ntp" data-en="NTP + NTS" data-es="NTP + NTS">NTP + NTS</a>
         <a href="#cfg-ddns" data-en="DDNS" data-es="DDNS">DDNS</a>
         <a href="#cfg-wireguard" data-en="WireGuard" data-es="WireGuard">WireGuard</a>
+        <a href="#cfg-ntp" data-en="NTP + NTS" data-es="NTP + NTS">NTP + NTS</a>
       </div>
     </details>
 
@@ -1321,7 +1325,7 @@ td code { white-space: nowrap; }
           <span class="callout__icon" aria-hidden="true">!</span>
           <p class="callout__title" data-en="No factory recovery after flashing" data-es="Sin recuperación de fábrica después del flasheo">No factory recovery after flashing</p>
         </div>
-        <p class="callout__body" data-en="After flashing OpenWrt, the ER605's Emergency Recovery Mode is disabled. The only way back to stock firmware is via ubiformat from OpenWrt's console using your MTD backup." data-es="Después de flashear OpenWrt, el modo de recuperación de emergencia del ER605 queda deshabilitado. La única forma de volver al firmware de fábrica es via ubiformat desde la consola de OpenWrt usando tu backup MTD.">After flashing OpenWrt, the ER605's Emergency Recovery Mode is disabled. The only way back to stock firmware is via ubiformat from OpenWrt's console using your MTD backup.</p>
+        <p class="callout__body" data-en="After flashing OpenWrt, the ER605's Emergency Recovery Mode is disabled. The only way back to stock firmware is via ubiformat from OpenWrt's console using your MTD backup. Without that backup, restoring stock requires soldering a UART serial console." data-es="Después de flashear OpenWrt, el modo de recuperación de emergencia del ER605 queda deshabilitado. La única forma de volver al firmware de fábrica es via ubiformat desde la consola de OpenWrt usando tu backup MTD. Sin ese backup, restaurar el stock requiere soldar una consola serial UART.">After flashing OpenWrt, the ER605's Emergency Recovery Mode is disabled. The only way back to stock firmware is via ubiformat from OpenWrt's console using your MTD backup. Without that backup, restoring stock requires soldering a UART serial console.</p>
       </div>
       <div class="callout callout--warning">
         <div class="callout__head">
@@ -1418,7 +1422,7 @@ td code { white-space: nowrap; }
             <span class="result__label" data-en="CLI debug mode password" data-es="Contraseña del modo debug CLI">CLI debug mode password</span>
             <div class="result--split">
               <div class="result">
-                <span class="result__label">v2.1.2 &amp; below</span>
+                <span class="result__label">2.1.2 &amp; below</span>
                 <div class="result__value">
                   <code id="pwCli212">—</code>
                   <button class="copy-btn" type="button" data-copy="pwCli212">
@@ -1428,7 +1432,7 @@ td code { white-space: nowrap; }
                 </div>
               </div>
               <div class="result">
-                <span class="result__label">v2.2.2 – 2.2.5</span>
+                <span class="result__label">2.2.x</span>
                 <div class="result__value">
                   <code id="pwCli222">—</code>
                   <button class="copy-btn" type="button" data-copy="pwCli222">
@@ -2194,13 +2198,17 @@ ssh-keygen -R 192.168.1.1</code></pre>
     </section>
 
     <section class="section config" id="cfg-ping" data-spy>
-      <h3 data-en="4. Kill the ping" data-es="4. Matar el ping">4. Kill the ping</h3>
+      <h3 data-en="4. Disable ping" data-es="4. Desactivar ping">4. Disable ping</h3>
       <p data-en="&lt;strong&gt;Network → Firewall → Traffic Rules&lt;/strong&gt; → &lt;strong&gt;Allow-Ping&lt;/strong&gt; → disable." data-es="&lt;strong&gt;Network → Firewall → Traffic Rules&lt;/strong&gt; → &lt;strong&gt;Allow-Ping&lt;/strong&gt; → deshabilitar."><strong>Network → Firewall → Traffic Rules</strong> → <strong>Allow-Ping</strong> → disable.</p>
     </section>
 
     <section class="section config" id="cfg-offload" data-spy>
       <h3 data-en="5. Hardware flow offloading" data-es="5. Hardware flow offloading">5. Hardware flow offloading</h3>
-      <p data-en="This one is &lt;strong&gt;not&lt;/strong&gt; a traffic rule — it's a single checkbox. &lt;strong&gt;Network → Firewall → General Settings&lt;/strong&gt; → under &lt;strong&gt;Routing/NAT Offloading&lt;/strong&gt; tick &lt;strong&gt;Hardware flow offloading&lt;/strong&gt;." data-es="Este &lt;strong&gt;no&lt;/strong&gt; es un traffic rule — es un solo checkbox. &lt;strong&gt;Network → Firewall → General Settings&lt;/strong&gt; → en &lt;strong&gt;Routing/NAT Offloading&lt;/strong&gt; tildá &lt;strong&gt;Hardware flow offloading&lt;/strong&gt;.">This one is <strong>not</strong> a traffic rule — it's a single checkbox. <strong>Network → Firewall → General Settings</strong> → under <strong>Routing/NAT Offloading</strong> tick <strong>Hardware flow offloading</strong>.</p>
+      <p data-en="This one is &lt;strong&gt;not&lt;/strong&gt; a traffic rule — it's a single checkbox. &lt;strong&gt;Network → Firewall → General Settings&lt;/strong&gt; → under &lt;strong&gt;Routing/NAT Offloading&lt;/strong&gt;, tick &lt;strong&gt;Software flow offloading&lt;/strong&gt; and then &lt;strong&gt;Hardware flow offloading&lt;/strong&gt; (the hardware option only unlocks once software is on)." data-es="Este &lt;strong&gt;no&lt;/strong&gt; es un traffic rule — es un solo checkbox. &lt;strong&gt;Network → Firewall → General Settings&lt;/strong&gt; → en &lt;strong&gt;Routing/NAT Offloading&lt;/strong&gt;, tildá &lt;strong&gt;Software flow offloading&lt;/strong&gt; y después &lt;strong&gt;Hardware flow offloading&lt;/strong&gt; (la opción de hardware recién se habilita cuando software está activo)."><strong>Network → Firewall → General Settings</strong> → under <strong>Routing/NAT Offloading</strong>, tick <strong>Software flow offloading</strong> and then <strong>Hardware flow offloading</strong> (the hardware option only unlocks once software is on).</p>
+      <p data-en="Software offloading puts established connections on a kernel fastpath, but the CPU still moves the packets. Hardware offloading hands them to the MT7621's packet engine (PPE) instead — same throughput, far less CPU. On this router both reach ~600 Mbps (vs ~100 Mbps with no offloading), so hardware wins on efficiency." data-es="Software offloading pone las conexiones establecidas en un fastpath del kernel, pero la CPU igual mueve los paquetes. Hardware offloading se los entrega al motor de paquetes (PPE) del MT7621 — mismo throughput, mucha menos CPU. En este router los dos llegan a ~600 Mbps (contra ~100 Mbps sin offloading), así que hardware gana en eficiencia.">Software offloading puts established connections on a kernel fastpath, but the CPU still moves the packets. Hardware offloading hands them to the MT7621's packet engine (PPE) instead — same throughput, far less CPU. On this router both reach ~600 Mbps (vs ~100 Mbps with no offloading), so hardware wins on efficiency.</p>
+      <div class="callout callout--info">
+        <p class="callout__body" data-en="Neither caveat applies here: it does not accelerate WireGuard (the CPU still encrypts the tunnel), and it is incompatible with SQM/QoS." data-es="Ninguna de las dos advertencias aplica acá: no acelera WireGuard (la CPU sigue cifrando el túnel), y es incompatible con SQM/QoS.">Neither caveat applies here: it does not accelerate WireGuard (the CPU still encrypts the tunnel), and it is incompatible with SQM/QoS.</p>
+      </div>
     </section>
 
     <section class="section config" id="cfg-ipv6" data-spy>
@@ -2315,17 +2323,8 @@ Canary Domains Mozilla                Force Router DNS server to all local devic
       </div>
     </section>
 
-    <section class="section config" id="cfg-ntp" data-spy>
-      <h3 data-en="9. NTP with NTS" data-es="9. NTP con NTS">9. NTP with NTS</h3>
-      <p data-en="Install &lt;code&gt;luci-app-chrony&lt;/code&gt; and &lt;code&gt;chrony-nts&lt;/code&gt;. Build a server:" data-es="Instalá &lt;code&gt;luci-app-chrony&lt;/code&gt; y &lt;code&gt;chrony-nts&lt;/code&gt;. Armá un server:">Install <code>luci-app-chrony</code> and <code>chrony-nts</code>. Build a server:</p>
-      <pre class="code-block"><code>server   time.cloudflare.com
-iburst   on
-nts      on</code></pre>
-      <p data-en="Delete the default &lt;code&gt;pool&lt;/code&gt;. Then turn off the built-in NTP client so it stops fighting chrony over port 123: &lt;strong&gt;System → System → Time Synchronization&lt;/strong&gt; tab → untick &lt;strong&gt;Enable NTP client&lt;/strong&gt; → Save &amp; Apply." data-es="Borrá el &lt;code&gt;pool&lt;/code&gt; default. Después apagá el cliente NTP integrado para que deje de pelearle el puerto 123 a chrony: &lt;strong&gt;Sistema → Sistema → pestaña Sincronización de hora&lt;/strong&gt; → destildá &lt;strong&gt;Habilitar cliente NTP&lt;/strong&gt; → Guardar y aplicar.">Delete the default <code>pool</code>. Then turn off the built-in NTP client so it stops fighting chrony over port 123: <strong>System → System → Time Synchronization</strong> tab → untick <strong>Enable NTP client</strong> → Save &amp; Apply.</p>
-    </section>
-
     <section class="section config" id="cfg-ddns" data-spy>
-      <h3 data-en="10. DDNS &lt;small&gt;— needed by WireGuard&lt;/small&gt;" data-es="10. DDNS &lt;small&gt;— lo necesita WireGuard&lt;/small&gt;">10. DDNS <small>— needed by WireGuard</small></h3>
+      <h3 data-en="9. DDNS &lt;small&gt;— needed by WireGuard&lt;/small&gt;" data-es="9. DDNS &lt;small&gt;— lo necesita WireGuard&lt;/small&gt;">9. DDNS <small>— needed by WireGuard</small></h3>
       <p data-en="Install &lt;code&gt;luci-app-ddns&lt;/code&gt;. In &lt;strong&gt;Services → Dynamic DNS&lt;/strong&gt;:" data-es="Instalar &lt;code&gt;luci-app-ddns&lt;/code&gt;. En &lt;strong&gt;Services → Dynamic DNS&lt;/strong&gt;:">Install <code>luci-app-ddns</code>. In <strong>Services → Dynamic DNS</strong>:</p>
       <pre class="code-block"><code>name              myddns
 service provider  duckdns.org
@@ -2338,7 +2337,7 @@ HTTPS             on</code></pre>
     </section>
 
     <section class="section config" id="cfg-wireguard" data-spy>
-      <h3 data-en="11. WireGuard" data-es="11. WireGuard">11. WireGuard</h3>
+      <h3 data-en="10. WireGuard" data-es="10. WireGuard">10. WireGuard</h3>
       <p data-en="Install &lt;code&gt;luci-proto-wireguard&lt;/code&gt;. &lt;strong&gt;Network → Interfaces → Add new interface&lt;/strong&gt;:" data-es="Instalar &lt;code&gt;luci-proto-wireguard&lt;/code&gt;. &lt;strong&gt;Network → Interfaces → Add new interface&lt;/strong&gt;:">Install <code>luci-proto-wireguard</code>. <strong>Network → Interfaces → Add new interface</strong>:</p>
       <pre class="code-block"><code>Name         wg0
 Protocol     WireGuard VPN
@@ -2375,7 +2374,7 @@ port         53320</code></pre>
       <h4 data-en="Peer &lt;small&gt;— one per device&lt;/small&gt;" data-es="Peer &lt;small&gt;— uno por dispositivo&lt;/small&gt;">Peer <small>— one per device</small></h4>
       <pre class="code-block"><code>name         phone1
 Allowed IPs  10.8.0.2/32</code></pre>
-      <p data-en="Generate a key pair for the &lt;strong&gt;peer only&lt;/strong&gt; (not wg0). Its &lt;strong&gt;private key&lt;/strong&gt; is all you need — that's what lets LuCI build the downloadable config (&lt;code&gt;.conf&lt;/code&gt;) and the QR. The preshared key is optional, so we skip it. The next device is &lt;code&gt;10.8.0.3/32&lt;/code&gt;, then &lt;code&gt;10.8.0.4/32&lt;/code&gt;, and so on — always &lt;code&gt;/32&lt;/code&gt;." data-es="Generá un key pair &lt;strong&gt;solo del peer&lt;/strong&gt; (no del wg0). Con su &lt;strong&gt;private key&lt;/strong&gt; alcanza — es lo que le permite a LuCI armar la config descargable (&lt;code&gt;.conf&lt;/code&gt;) y el QR. La preshared key es opcional, así que la omitimos. El siguiente dispositivo es &lt;code&gt;10.8.0.3/32&lt;/code&gt;, después &lt;code&gt;10.8.0.4/32&lt;/code&gt;, y así — siempre &lt;code&gt;/32&lt;/code&gt;.">Generate a key pair for the <strong>peer only</strong> (not wg0). Its <strong>private key</strong> is all you need — that's what lets LuCI build the downloadable config (<code>.conf</code>) and the QR. The preshared key is optional, so we skip it. The next device is <code>10.8.0.3/32</code>, then <code>10.8.0.4/32</code>, and so on — always <code>/32</code>.</p>
+      <p data-en="Generate a key pair &lt;strong&gt;and a preshared key&lt;/strong&gt; for the &lt;strong&gt;peer only&lt;/strong&gt; (not wg0), and fill both into the peer. LuCI uses them to build the downloadable config (&lt;code&gt;.conf&lt;/code&gt;) and the QR. The next device is &lt;code&gt;10.8.0.3/32&lt;/code&gt;, then &lt;code&gt;10.8.0.4/32&lt;/code&gt;, and so on — always &lt;code&gt;/32&lt;/code&gt;." data-es="Generá un key pair &lt;strong&gt;y una preshared key&lt;/strong&gt; &lt;strong&gt;solo del peer&lt;/strong&gt; (no del wg0), y cargá ambas en el peer. LuCI las usa para armar la config descargable (&lt;code&gt;.conf&lt;/code&gt;) y el QR. El siguiente dispositivo es &lt;code&gt;10.8.0.3/32&lt;/code&gt;, después &lt;code&gt;10.8.0.4/32&lt;/code&gt;, y así — siempre &lt;code&gt;/32&lt;/code&gt;.">Generate a key pair <strong>and a preshared key</strong> for the <strong>peer only</strong> (not wg0), and fill both into the peer. LuCI uses them to build the downloadable config (<code>.conf</code>) and the QR. The next device is <code>10.8.0.3/32</code>, then <code>10.8.0.4/32</code>, and so on — always <code>/32</code>.</p>
 
       <h4 data-en="Generate configuration → QR" data-es="Generate configuration → QR">Generate configuration → QR</h4>
       <p data-en="Scan the QR with the phone app. Mind the DNS:" data-es="Escaneá el QR con la app del celu. Ojo el DNS:">Scan the QR with the phone app. Mind the DNS:</p>
@@ -2386,6 +2385,18 @@ Allowed IPs  10.8.0.2/32</code></pre>
       <p data-en="A computer can't scan the QR — but the same &lt;strong&gt;Generate configuration&lt;/strong&gt; page also prints the config as plain text beside it, and that's everything GNOME needs. Set its &lt;strong&gt;DNS Servers&lt;/strong&gt; to &lt;code&gt;10.8.0.1&lt;/code&gt; first (same note as above), then save that text to a file (e.g. &lt;code&gt;wg-home.conf&lt;/code&gt;) and import it:" data-es="Una computadora no puede escanear el QR — pero la misma página &lt;strong&gt;Generate configuration&lt;/strong&gt; también imprime la config en texto plano al lado, y eso es todo lo que GNOME necesita. Poné sus &lt;strong&gt;Servidores DNS&lt;/strong&gt; en &lt;code&gt;10.8.0.1&lt;/code&gt; primero (misma nota que arriba), después guardá ese texto en un archivo (ej. &lt;code&gt;wg-casa.conf&lt;/code&gt;) e importalo:">A computer can't scan the QR — but the same <strong>Generate configuration</strong> page also prints the config as plain text beside it, and that's everything GNOME needs. Set its <strong>DNS Servers</strong> to <code>10.8.0.1</code> first (same note as above), then save that text to a file (e.g. <code>wg-home.conf</code>) and import it:</p>
       <div class="code-wrap"><pre class="code-block"><code>nmcli connection import type wireguard file <span data-en="wg-home.conf" data-es="wg-casa.conf">wg-home.conf</span></code></pre></div>
       <p data-en="That's it — the tunnel now appears under &lt;strong&gt;Settings → Network&lt;/strong&gt;, where you switch it on and off. The import pulls every field in at once, so there's nothing to type by hand." data-es="Listo — el túnel ahora aparece en &lt;strong&gt;Ajustes → Red&lt;/strong&gt;, donde lo prendés y apagás. La importación trae todos los campos de una, así no hay nada que cargar a mano.">That's it — the tunnel now appears under <strong>Settings → Network</strong>, where you switch it on and off. The import pulls every field in at once, so there's nothing to type by hand.</p>
+      <div class="callout callout--info">
+        <p class="callout__body" data-en="After adding peers, restart the &lt;code&gt;wg0&lt;/code&gt; interface so the new peers take effect." data-es="Después de agregar peers, reiniciá la interfaz &lt;code&gt;wg0&lt;/code&gt; para que los peers nuevos tomen efecto.">After adding peers, restart the <code>wg0</code> interface so the new peers take effect.</p>
+      </div>
+    </section>
+
+    <section class="section config" id="cfg-ntp" data-spy>
+      <h3 data-en="11. NTP with NTS" data-es="11. NTP con NTS">11. NTP with NTS</h3>
+      <p data-en="Install &lt;code&gt;luci-app-chrony&lt;/code&gt; and &lt;code&gt;chrony-nts&lt;/code&gt;. Add a server for &lt;code&gt;time.cloudflare.com&lt;/code&gt; with &lt;code&gt;iburst&lt;/code&gt; and &lt;code&gt;nts&lt;/code&gt; enabled:" data-es="Instalá &lt;code&gt;luci-app-chrony&lt;/code&gt; y &lt;code&gt;chrony-nts&lt;/code&gt;. Agregá un server para &lt;code&gt;time.cloudflare.com&lt;/code&gt; con &lt;code&gt;iburst&lt;/code&gt; y &lt;code&gt;nts&lt;/code&gt; activados:">Install <code>luci-app-chrony</code> and <code>chrony-nts</code>. Add a server for <code>time.cloudflare.com</code> with <code>iburst</code> and <code>nts</code> enabled:</p>
+      <pre class="code-block"><code>server   time.cloudflare.com
+iburst   on
+nts      on</code></pre>
+      <p data-en="Delete the default &lt;code&gt;pool&lt;/code&gt;. Then disable the built-in NTP client so it stops fighting chrony over port 123: &lt;strong&gt;System → Startup&lt;/strong&gt; → disable &lt;code&gt;sysntpd&lt;/code&gt;." data-es="Borrá el &lt;code&gt;pool&lt;/code&gt; default. Después deshabilitá el cliente NTP integrado para que deje de pelearle el puerto 123 a chrony: &lt;strong&gt;Sistema → Arranque&lt;/strong&gt; → deshabilitá &lt;code&gt;sysntpd&lt;/code&gt;.">Delete the default <code>pool</code>. Then disable the built-in NTP client so it stops fighting chrony over port 123: <strong>System → Startup</strong> → disable <code>sysntpd</code>.</p>
     </section>
   </main>
 </div>
